@@ -1,0 +1,160 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#heart-container {
+    position: absolute; /* Позиционируем абсолютно */
+    width: 0;  /* Схлопываем ширину в точку для точного центра */
+    height: 0; 
+    top: 50%;
+    left: 50%;
+    /* Анимация пульсации всей группы сразу */
+    animation: pulse 1.5s ease-in-out infinite;
+    /* Важно для 3D и наложений */
+    transform-style: preserve-3d;
+}
+
+.love-text {
+    position: absolute;
+    color: #ff3366;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    white-space: nowrap;
+    text-shadow: 0 0 10px #ff3366, 0 0 20px #ff3366;
+    opacity: 0.8;
+    animation: rainbow 3s linear infinite;
+    /* Сдвигаем саму надпись, чтобы точка привязки была в её центре */
+    transform-origin: center;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+@keyframes rainbow {
+    0%  { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* Стили для салютов */
+.firework-particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(0.1); opacity: 0; }
+}
+
+/* Кнопка теперь центрируется относительно родителя */
+#music-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%); /* Центрируем кнопку в точке (0,0) */
+    background: rgba(255, 51, 102, 0.1);
+    border: 1px solid #ff3366;
+    color: #ff3366;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    border-radius: 30px;
+    z-index: 2000;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    text-shadow: 0 0 5px #ff3366;
+}
+
+#music-btn:hover {
+    background: #ff3366;
+    color: #fff;
+    box-shadow: 0 0 20px #ff3366;
+}
+
+/* --- СЕРДЕЧКИ-ЧАСТИЦЫ ШЛЕЙФА --- */
+
+.cursor-trace {
+    position: absolute;
+    width: 8px; /* Увеличил базовый размер, чтобы форма была видна */
+    height: 8px;
+    background-color: #ff3366; /* Базовый цвет */
+    transform: rotate(-45deg); /* Поворачиваем квадрат, чтобы получился ромб */
+    pointer-events: none;
+    z-index: 5000;
+    opacity: 0;
+    /* Уменьшил тень, чтобы не размывать форму */
+    box-shadow: 0 0 5px #ff3366; 
+    animation: fadeOutHeart 1s linear forwards;
+}
+
+/* Левая окружность сердца */
+.cursor-trace::before {
+    content: '';
+    position: absolute;
+    top: -50%; /* Смещаем вверх на половину */
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: inherit; /* Наследует цвет от родителя */
+    border-radius: 50%; /* Делаем круг */
+}
+
+/* Правая окружность сердца */
+.cursor-trace::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%; /* Смещаем вправо на половину */
+    width: 100%;
+    height: 100%;
+    background-color: inherit; /* Наследует цвет от родителя */
+    border-radius: 50%; /* Делаем круг */
+}
+
+@keyframes fadeOutHeart {
+    0% {
+        transform: rotate(-45deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        /* Разлетаются немного и исчезают */
+        transform: rotate(-45deg) scale(0.1) translate(0, -50px);
+        opacity: 0;
+    }
+}
+
+/* Финальный текст сверху */
+#final-text {
+    position: fixed;
+    top: -100px; /* Изначально спрятан выше экрана */
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    font-size: 31px;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+    text-shadow: 0 0 10px #ff3366, 0 0 20px #ff3366;
+    transition: top 2s ease-out; /* Плавный выезд сверху */
+    z-index: 3000;
+}
